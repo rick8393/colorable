@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#F7F8FA" rx="16"/>
+  <!-- Subtle cartographic grid -->
+  <g stroke="#E6E9EF" stroke-width="1">
+    <line x1="60" y1="120" x2="740" y2="120"/>
+    <line x1="60" y1="200" x2="740" y2="200"/>
+    <line x1="60" y1="280" x2="740" y2="280"/>
+    <line x1="60" y1="360" x2="740" y2="360"/>
+    <line x1="60" y1="440" x2="740" y2="440"/>
+    <line x1="60" y1="520" x2="740" y2="520"/>
+    <line x1="140" y1="100" x2="140" y2="540"/>
+    <line x1="260" y1="100" x2="260" y2="540"/>
+    <line x1="380" y1="100" x2="380" y2="540"/>
+    <line x1="500" y1="100" x2="500" y2="540"/>
+    <line x1="620" y1="100" x2="620" y2="540"/>
+    <line x1="740" y1="100" x2="740" y2="540"/>
+  </g>
+
+  <!-- Water band -->
+  <path d="M 40 500 C 180 470, 310 535, 480 495 C 610 465, 700 495, 760 470 L 760 560 L 40 560 Z" fill="#E8F0F8"/>
+
+  <!-- Header -->
+  <text x="48" y="54" font-family="'SF Pro Display','PingFang SC','Helvetica Neue',sans-serif" font-size="24" font-weight="700" fill="#181C24" letter-spacing="1.2">CITY METRO</text>
+  <text x="48" y="79" font-family="'PingFang SC','Helvetica Neue',sans-serif" font-size="13" fill="#5A6475">城市轨道交通线路示意图 · 2026 规划网</text>
+  <rect x="642" y="36" width="110" height="26" rx="13" fill="#E9EDF4"/>
+  <text x="697" y="53" text-anchor="middle" font-family="'PingFang SC',sans-serif" font-size="11.5" font-weight="600" fill="#3D4654">6 条运营线路</text>
+
+  <!-- Line 1: Red (North-West to South-East) -->
+  <polyline points="110,165 260,165 360,265 360,360 500,360 600,455 695,455" fill="none" stroke="#D24B4B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Line 2: Green (West to East via Central Hub) -->
+  <polyline points="110,360 245,360 360,265 495,265 595,165 695,165" fill="none" stroke="#4D984B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Line 3: Blue (South-West to North-East loop) -->
+  <polyline points="170,495 170,295 310,205 495,205 635,310 695,310" fill="none" stroke="#347EC4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Line 4: Orange (Central North-South Express) -->
+  <polyline points="435,130 435,265 360,360 280,490 280,530" fill="none" stroke="#E4893B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Line 5: Purple (East-West Harbor Line) -->
+  <polyline points="110,450 280,450 430,360 565,360 695,265" fill="none" stroke="#7D58C2" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Line 6: Teal (Airport Connector) -->
+  <polyline points="245,130 360,265 495,430 645,430" fill="none" stroke="#3BA19B" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 8"/>
+
+  <!-- Station Dots -->
+  <g fill="#FFFFFF" stroke="#1E2430" stroke-width="2.5">
+    <circle cx="110" cy="165" r="6"/><circle cx="110" cy="360" r="6"/><circle cx="110" cy="450" r="6"/>
+    <circle cx="170" cy="495" r="6"/><circle cx="170" cy="295" r="6"/>
+    <circle cx="245" cy="360" r="6"/><circle cx="245" cy="130" r="6"/>
+    <circle cx="280" cy="450" r="6"/><circle cx="280" cy="490" r="6"/>
+    <circle cx="310" cy="205" r="6"/><circle cx="435" cy="130" r="6"/>
+    <circle cx="495" cy="205" r="6"/><circle cx="495" cy="430" r="6"/>
+    <circle cx="595" cy="165" r="6"/><circle cx="695" cy="165" r="6"/>
+    <circle cx="695" cy="310" r="6"/><circle cx="695" cy="265" r="6"/>
+    <circle cx="695" cy="455" r="6"/><circle cx="645" cy="430" r="6"/>
+    <circle cx="500" cy="360" r="6"/><circle cx="565" cy="360" r="6"/>
+    <!-- Interchange Hubs -->
+    <circle cx="360" cy="265" r="9" stroke-width="3"/>
+    <circle cx="360" cy="360" r="9" stroke-width="3"/>
+    <circle cx="495" cy="265" r="8" stroke-width="3"/>
+  </g>
+
+  <!-- Station Labels -->
+  <g font-family="'PingFang SC','Helvetica Neue',sans-serif" font-size="12.5" font-weight="500" fill="#2A3140">
+    <text x="122" y="152">西湖园</text>
+    <text x="230" y="346">西区大道</text>
+    <text x="376" y="250" font-size="13.5" font-weight="700" fill="#141820">中央广场</text>
+    <text x="376" y="384" font-size="13.5" font-weight="700" fill="#141820">市政府</text>
+    <text x="510" y="252" font-weight="600">文化中心</text>
+    <text x="612" y="150">科技园</text>
+    <text x="612" y="472">博览馆</text>
+    <text x="155" y="520">南湾码头</text>
+    <text x="448" y="122">北站枢纽</text>
+    <text x="640" y="295">东湖新城</text>
+    <text x="515" y="416">国际机场</text>
+  </g>
+
+  <!-- Legend -->
+  <g transform="translate(48, 535)" font-family="'PingFang SC',sans-serif" font-size="11.5" fill="#3C4556">
+    <rect x="0" y="0" width="14" height="5" rx="2.5" fill="#D24B4B"/><text x="20" y="6">1号线 红线</text>
+    <rect x="108" y="0" width="14" height="5" rx="2.5" fill="#4D984B"/><text x="128" y="6">2号线 绿线</text>
+    <rect x="216" y="0" width="14" height="5" rx="2.5" fill="#347EC4"/><text x="236" y="6">3号线 蓝线</text>
+    <rect x="324" y="0" width="14" height="5" rx="2.5" fill="#E4893B"/><text x="344" y="6">4号线 橙线</text>
+    <rect x="432" y="0" width="14" height="5" rx="2.5" fill="#7D58C2"/><text x="452" y="6">5号线 紫线</text>
+    <rect x="540" y="0" width="14" height="5" rx="2.5" fill="#3BA19B"/><text x="560" y="6">6号线 机场快线</text>
+  </g>
+</svg>

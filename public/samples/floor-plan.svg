@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#F7F8FA" rx="16"/>
+
+  <!-- Header -->
+  <text x="44" y="50" font-family="'SF Pro Display','PingFang SC',sans-serif" font-size="22" font-weight="700" fill="#181C24">OFFICE PARK · A座 3F 导览图</text>
+  <text x="44" y="73" font-family="'PingFang SC',sans-serif" font-size="12.5" fill="#5B6576">星海科技园区办公楼层功能分区示意</text>
+  <text x="756" y="54" text-anchor="end" font-family="'SF Pro Text','PingFang SC',sans-serif" font-size="12" font-weight="600" fill="#5B6576">SCALE 1:250</text>
+
+  <!-- Floor Outer Shell -->
+  <rect x="44" y="96" width="712" height="398" rx="10" fill="#FFFFFF" stroke="#242A36" stroke-width="2.5"/>
+
+  <!-- Functional Zones (intentional CVD-confusable pairs: Red vs Green, Orange vs Green, Blue vs Purple) -->
+  <!-- Zone 1: Focus Work Area (Red) -->
+  <rect x="48" y="100" width="212" height="176" fill="#D44C4C" fill-opacity="0.88" stroke="#262C38" stroke-width="1.5"/>
+  <text x="154" y="182" text-anchor="middle" font-family="'PingFang SC',sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">A301 开放办公区</text>
+  <text x="154" y="206" text-anchor="middle" font-family="'PingFang SC',sans-serif" font-size="12" fill="#FFF3F3">工位 48 · 静音专注区</text>
+
+  <!-- Zone 2: Quiet Lounge & Garden Atrium (Green) -->
+  <rect x="260" y="100" width="214" height="176" fill="#51994E" fill-opacity="0.88" stroke="#262C38" stroke-width="1.5"/>
+  <text x="367" y="182" text-anchor="middle" font-family="'PingFang SC',sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">A302 生态休闲区</text>
+  <text x="367" y="206" text-anchor="middle" font-family="'PingFang SC',sans-serif" font-size="12" fill="#F2FFF2">咖啡吧 · 访客接待</text>
+
+  <!-- Zone 3: Executive & Conference Suites (Orange) -->
+  <rect x="474" y="100" width="278" height="176" fill="#E3883B" fill-opacity="0.88" stroke="#262C38" stroke-width="1.5"/>
+  <text x="613" y="182" text-anchor="middle" font-family="'PingFang SC',sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">A303 会议中心</text>
+  <text x="613" y="206" text-anchor="middle" font-family="'PingFang SC',sans-serif" font-size="12" fill="#FFF9F0">6 间多功能会议室</text>
+
+  <!-- Central Corridor -->
+  <rect x="48" y="276" width="704" height="36" fill="#ECEFF4" stroke="#262C38" stroke-width="1.2"/>
+  <text x="400" y="299" text-anchor="middle" font-family="'PingFang SC',sans-serif" font-size="12" font-weight="600" fill="#465062" letter-spacing="4">主 通 行 走 廊 · 疏 散 通 道</text>
+
+  <!-- Zone 4: Hardware & AI Lab (Blue) -->
+  <rect x="48" y="312" width="234" height="178" fill="#367DC4" fill-opacity="0.88" stroke="#262C38" stroke-width="1.5"/>
+  <text x="165" y="396" text-anchor="middle" font-family="'PingFang SC',sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">A305 研发实验室</text>
+  <text x="165" y="420" text-anchor="middle" font-family="'PingFang SC',sans-serif" font-size="12" fill="#EFF7FF">算力机房 · 测试区</text>
+
+  <!-- Zone 5: Design Studio & Pitch Hall (Purple) -->
+  <rect x="282" y="312" width="250" height="178" fill="#7D57C2" fill-opacity="0.88" stroke="#262C38" stroke-width="1.5"/>
+  <text x="407" y="396" text-anchor="middle" font-family="'PingFang SC',sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">A306 路演与设计中心</text>
+  <text x="407" y="420" text-anchor="middle" font-family="'PingFang SC',sans-serif" font-size="12" fill="#F6F0FF">阶梯报告厅 · 评审室</text>
+
+  <!-- Zone 6: Medical / Emergency & Support (Teal) -->
+  <rect x="532" y="312" width="220" height="178" fill="#3AA09B" fill-opacity="0.88" stroke="#262C38" stroke-width="1.5"/>
+  <text x="642" y="396" text-anchor="middle" font-family="'PingFang SC',sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">A307 公共服务区</text>
+  <text x="642" y="420" text-anchor="middle" font-family="'PingFang SC',sans-serif" font-size="12" fill="#EEFCFB">打印 · 医务点 · 母婴室</text>
+
+  <!-- Elevator Core & Stairs Overlay Badges -->
+  <rect x="348" y="254" width="108" height="22" rx="4" fill="#232936"/>
+  <text x="402" y="269" text-anchor="middle" font-family="'PingFang SC',sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">电梯厅 / 洗手间</text>
+
+  <!-- Emergency Exit Markers -->
+  <rect x="128" y="494" width="64" height="24" rx="4" fill="#D44C4C"/>
+  <text x="160" y="510" text-anchor="middle" font-family="'PingFang SC',sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">安全出口 W</text>
+  <rect x="608" y="494" width="64" height="24" rx="4" fill="#51994E"/>
+  <text x="640" y="510" text-anchor="middle" font-family="'PingFang SC',sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">安全出口 E</text>
+
+  <!-- Legend -->
+  <g transform="translate(44, 542)" font-family="'PingFang SC',sans-serif" font-size="11.5" fill="#3B4454">
+    <rect x="0" y="0" width="14" height="14" rx="3" fill="#D44C4C"/><text x="20" y="11">开放办公区</text>
+    <rect x="104" y="0" width="14" height="14" rx="3" fill="#51994E"/><text x="124" y="11">生态休闲区</text>
+    <rect x="208" y="0" width="14" height="14" rx="3" fill="#E3883B"/><text x="228" y="11">会议中心</text>
+    <rect x="312" y="0" width="14" height="14" rx="3" fill="#367DC4"/><text x="332" y="11">研发实验室</text>
+    <rect x="416" y="0" width="14" height="14" rx="3" fill="#7D57C2"/><text x="436" y="11">路演中心</text>
+    <rect x="520" y="0" width="14" height="14" rx="3" fill="#3AA09B"/><text x="540" y="11">公共服务区</text>
+  </g>
+</svg>
