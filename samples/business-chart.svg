@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#F7F8FA" rx="16"/>
+
+  <!-- Slide Title & Subtitle -->
+  <text x="48" y="52" font-family="'SF Pro Display','PingFang SC',sans-serif" font-size="23" font-weight="700" fill="#181C24">2026 财年各业务线季度表现</text>
+  <text x="48" y="75" font-family="'PingFang SC',sans-serif" font-size="12.5" fill="#5C6678">单位：百万元（RMB） · Q1–Q4 营收与同比增长对比</text>
+
+  <!-- Chart Card -->
+  <rect x="44" y="96" width="466" height="390" rx="12" fill="#FFFFFF" stroke="#E4E8F0" stroke-width="1.5"/>
+
+  <!-- Horizontal Gridlines & Y-axis Labels -->
+  <g font-family="'SF Pro Text',sans-serif" font-size="11.5" fill="#6B7587" text-anchor="end">
+    <line x1="92" y1="140" x2="486" y2="140" stroke="#ECEFF4" stroke-width="1"/><text x="82" y="144">100</text>
+    <line x1="92" y1="204" x2="486" y2="204" stroke="#ECEFF4" stroke-width="1"/><text x="82" y="208">75</text>
+    <line x1="92" y1="268" x2="486" y2="268" stroke="#ECEFF4" stroke-width="1"/><text x="82" y="272">50</text>
+    <line x1="92" y1="332" x2="486" y2="332" stroke="#ECEFF4" stroke-width="1"/><text x="82" y="336">25</text>
+    <line x1="92" y1="396" x2="486" y2="396" stroke="#C9D0DC" stroke-width="1.5"/><text x="82" y="400">0</text>
+  </g>
+
+  <!-- Grouped Bars: Red (Product A), Green (Product B), Orange (Product C), Purple (Product D) -->
+  <!-- Q1 -->
+  <rect x="116" y="290" width="24" height="106" rx="4" fill="#D2484C"/>
+  <rect x="146" y="266" width="24" height="130" rx="4" fill="#51A04E"/>
+  <rect x="176" y="314" width="24" height="82" rx="4" fill="#E48A3C"/>
+  <rect x="206" y="344" width="24" height="52" rx="4" fill="#7D58C2"/>
+
+  <!-- Q2 -->
+  <rect x="216" y="248" width="24" height="148" rx="4" fill="#D2484C"/>
+  <rect x="246" y="220" width="24" height="176" rx="4" fill="#51A04E"/>
+  <rect x="276" y="284" width="24" height="112" rx="4" fill="#E48A3C"/>
+  <rect x="306" y="308" width="24" height="88" rx="4" fill="#7D58C2"/>
+
+  <!-- Q3 -->
+  <rect x="316" y="204" width="24" height="192" rx="4" fill="#D2484C"/>
+  <rect x="346" y="182" width="24" height="214" rx="4" fill="#51A04E"/>
+  <rect x="376" y="250" width="24" height="146" rx="4" fill="#E48A3C"/>
+  <rect x="406" y="264" width="24" height="132" rx="4" fill="#7D58C2"/>
+
+  <!-- Q4 -->
+  <rect x="416" y="168" width="24" height="228" rx="4" fill="#D2484C"/>
+  <rect x="446" y="142" width="24" height="254" rx="4" fill="#51A04E"/>
+
+  <!-- X-axis Labels -->
+  <g font-family="'SF Pro Text','PingFang SC',sans-serif" font-size="12" font-weight="600" fill="#3B4556" text-anchor="middle">
+    <text x="173" y="422">Q1 季度</text>
+    <text x="273" y="422">Q2 季度</text>
+    <text x="373" y="422">Q3 季度</text>
+    <text x="443" y="422">Q4 预估</text>
+  </g>
+
+  <!-- Chart Legend inside card -->
+  <g transform="translate(72, 452)" font-family="'PingFang SC',sans-serif" font-size="11.5" fill="#414B5C">
+    <rect x="0" y="0" width="11" height="11" rx="2.5" fill="#D2484C"/><text x="16" y="10">企业云 A</text>
+    <rect x="88" y="0" width="11" height="11" rx="2.5" fill="#51A04E"/><text x="104" y="10">数据智能 B</text>
+    <rect x="184" y="0" width="11" height="11" rx="2.5" fill="#E48A3C"/><text x="200" y="10">协作办公 C</text>
+    <rect x="280" y="0" width="11" height="11" rx="2.5" fill="#7D58C2"/><text x="296" y="10">行业方案 D</text>
+  </g>
+
+  <!-- Right Side: KPI Cards & Annual Share Donut -->
+  <rect x="530" y="96" width="226" height="186" rx="12" fill="#FFFFFF" stroke="#E4E8F0" stroke-width="1.5"/>
+  <text x="550" y="124" font-family="'PingFang SC',sans-serif" font-size="13" font-weight="600" fill="#2B3342">全年营收占比</text>
+
+  <!-- Donut Ring (circumference = 2*pi*54 = 339.3) -->
+  <g transform="translate(643, 206)">
+    <circle r="54" fill="none" stroke="#ECEFF4" stroke-width="22"/>
+    <circle r="54" fill="none" stroke="#D2484C" stroke-width="22" stroke-dasharray="116 340" stroke-dashoffset="0" transform="rotate(-90)"/>
+    <circle r="54" fill="none" stroke="#51A04E" stroke-width="22" stroke-dasharray="105 340" stroke-dashoffset="-118" transform="rotate(-90)"/>
+    <circle r="54" fill="none" stroke="#E48A3C" stroke-width="22" stroke-dasharray="64 340" stroke-dashoffset="-225" transform="rotate(-90)"/>
+    <circle r="54" fill="none" stroke="#7D58C2" stroke-width="22" stroke-dasharray="48 340" stroke-dashoffset="-291" transform="rotate(-90)"/>
+    <text x="0" y="-2" text-anchor="middle" font-family="'SF Pro Display',sans-serif" font-size="20" font-weight="700" fill="#181C24">¥4.82亿</text>
+    <text x="0" y="18" text-anchor="middle" font-family="'PingFang SC',sans-serif" font-size="11" fill="#6B7587">同比 +24.6%</text>
+  </g>
+
+  <!-- KPI Summary Cards -->
+  <rect x="530" y="298" width="226" height="88" rx="12" fill="#FFFFFF" stroke="#E4E8F0" stroke-width="1.5"/>
+  <circle cx="556" cy="342" r="10" fill="#51A04E"/>
+  <text x="576" y="332" font-family="'PingFang SC',sans-serif" font-size="12" fill="#5D6779">最高增长业务 · 数据智能 B</text>
+  <text x="576" y="358" font-family="'SF Pro Display',sans-serif" font-size="22" font-weight="700" fill="#181C24">+38.4% YoY</text>
+
+  <rect x="530" y="398" width="226" height="88" rx="12" fill="#FFFFFF" stroke="#E4E8F0" stroke-width="1.5"/>
+  <circle cx="556" cy="442" r="10" fill="#D2484C"/>
+  <text x="576" y="432" font-family="'PingFang SC',sans-serif" font-size="12" fill="#5D6779">重点关注 · 企业云 A</text>
+  <text x="576" y="458" font-family="'SF Pro Display',sans-serif" font-size="22" font-weight="700" fill="#181C24">-4.2% Q4</text>
+
+  <!-- Footer note -->
+  <text x="48" y="524" font-family="'PingFang SC',sans-serif" font-size="11.5" fill="#687386">注：Q4 数据基于 11 月末财务快报测算；建议结合数据标签与线型标识区分各业务序列。</text>
+</svg>
