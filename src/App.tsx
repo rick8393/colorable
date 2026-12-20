@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Download, ImagePlus, Redo2, Undo2, Upload, X } from 'lucide-react'
+import { Download, Eye, ImagePlus, ListChecks, Redo2, Undo2, Upload, X } from 'lucide-react'
 import type {
   CanvasTool,
   CVDType,
@@ -40,6 +40,8 @@ interface HistoryEntry {
 }
 
 const CVD_MODES: CVDType[] = ['normal', 'protan', 'deutan', 'tritan']
+/** Below this width the layout switches to the phone layout with a tab bar at the bottom */
+const PHONE_MEDIA = '(max-width: 767px)'
 /** The working copy keeps the preview fluid; exports are rendered from a full-resolution copy */
 const WORK_MAX_DIM = 1280
 const EXPORT_MAX_DIM_BITMAP = 4096
@@ -107,7 +109,10 @@ export function App() {
   // View
   const [activeCvd, setActiveCvd] = useState<CVDType>('deutan')
   const [severity, setSeverity] = useState(1)
-  const [viewMode, setViewMode] = useState<ViewMode>('simulation')
+  // On a phone the curtain comparison gives the picture the whole width
+  const [viewMode, setViewMode] = useState<ViewMode>(() => (window.matchMedia(PHONE_MEDIA).matches ? 'split' : 'simulation'))
+  // Phones show either the picture or the findings; a tab bar at the bottom switches between them
+  const [mobilePane, setMobilePane] = useState<'preview' | 'detect'>('preview')
   const [tool, setTool] = useState<CanvasTool>('highlight')
   const [isDraggingFile, setIsDraggingFile] = useState(false)
 
@@ -370,6 +375,11 @@ export function App() {
     pushHistory()
     setIsApplied(true)
     setAppliedSchemeId(selectedSchemeId)
+    // On a phone the result is shown right away; a highlight left on would keep most of it dimmed
+    if (window.matchMedia(PHONE_MEDIA).matches) {
+      setHighlightHexes([])
+      setMobilePane('preview')
+    }
   }
 
   const handleRevert = () => {
@@ -390,6 +400,11 @@ export function App() {
       return { ...prev, colorB: rgb, pointB: point }
     })
   }
+
+  // Both points picked: on a phone the measured difference lives in the other pane
+  useEffect(() => {
+    if (eyedropper?.pointB) setMobilePane('detect')
+  }, [eyedropper])
 
   const pickedPoints = useMemo<PickedPoint[]>(() => {
     if (!eyedropper) return []
@@ -436,9 +451,52 @@ export function App() {
   const schemeName = appliedSchemeId ? schemes.find((s) => s.id === appliedSchemeId)?.name ?? null : null
   const allowRegion = !isSvgSource
 
+  // Tapping a conflict should show where those colors are, so a phone jumps to the picture
+  const handleHighlight = (hexes: string[]) => {
+    setHighlightHexes(hexes)
+    if (hexes.length > 0) setMobilePane('preview')
+  }
+  // Built-in samples sit in the top bar on desktop and in a scrollable row under it on phones
+  const sampleSwitcher = (className: string) => (
+    <div className={className}>
+      {BUILTIN_SAMPLES.map((sample) => (
+        <button
+          key={sample.id}
+          onClick={() => setActiveSample(sample)}
+          title={sample.designNote}
+          className={`px-3 py-1.5 md:px-2.5 md:py-1 rounded-lg text-[12px] font-medium transition whitespace-nowrap ${
+            usingSample && activeSample.id === sample.id ? 'bg-white/[0.12] text-white' : 'text-white/55 hover:text-white/90'
+          }`}
+        >
+          {sample.shortName}
+        </button>
+      ))}
+      <div className="h-3.5 w-px bg-white/10 mx-0.5" />
+      <button
+        onClick={() => setSampleFormat(sampleFormat === 'svg' ? 'png' : 'svg')}
+        title="切换内置示例的 SVG / PNG 版本"
+        className="px-2 py-1.5 rounded-lg text-[11px] font-mono font-semibold text-white/70 hover:text-white bg-white/[0.05] hover:bg-white/[0.1] transition"
+      >
+        {sampleFormat.toUpperCase()}
+      </button>
+    </div>
+  )
+  const severityInput = (className: string) => (
+    <input
+      type="range"
+      min={0}
+      max={100}
+      step={1}
+      value={Math.round(severity * 100)}
+      onChange={(e) => setSeverity(Number(e.target.value) / 100)}
+      aria-label="色觉模拟程度"
+      className={`apple-slider ${className}`}
+    />
+  )
+
   return (
     <div
-      className="h-screen w-screen flex flex-col bg-[#16181D] text-[#EEF1F6] overflow-hidden select-none"
+      className="h-dvh md:h-screen w-screen flex flex-col bg-[#16181D] text-[#EEF1F6] overflow-hidden select-none"
       onDragOver={(e) => {
         e.preventDefault()
         setIsDraggingFile(true)
@@ -467,43 +525,23 @@ export function App() {
       />
 
       {/* Top bar */}
-      <header className="h-[54px] shrink-0 px-4 bg-[#14161B] border-b border-white/[0.07] flex items-center justify-between gap-3">
+      <header className="h-12 md:h-[54px] shrink-0 px-3 md:px-4 bg-[#14161B] border-b border-white/[0.07] flex items-center justify-between gap-2 md:gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <div className="flex items-center gap-2 shrink-0">
             <span className="text-[16px] font-bold tracking-tight text-white">ColorAble</span>
             <span className="text-[12px] text-white/45 hidden lg:inline">色觉友好设计助手</span>
           </div>
           <div className="h-4 w-px bg-white/10 hidden md:block" />
-          <div className="hidden md:flex items-center gap-1 bg-[#1C1F26] p-1 rounded-xl border border-white/[0.06]">
-            {BUILTIN_SAMPLES.map((sample) => (
-              <button
-                key={sample.id}
-                onClick={() => setActiveSample(sample)}
-                title={sample.designNote}
-                className={`px-2.5 py-1 rounded-lg text-[12px] font-medium transition ${
-                  usingSample && activeSample.id === sample.id ? 'bg-white/[0.12] text-white' : 'text-white/55 hover:text-white/90'
-                }`}
-              >
-                {sample.shortName}
-              </button>
-            ))}
-            <div className="h-3.5 w-px bg-white/10 mx-0.5" />
-            <button
-              onClick={() => setSampleFormat(sampleFormat === 'svg' ? 'png' : 'svg')}
-              title="切换内置示例的 SVG / PNG 版本"
-              className="px-2 py-1 rounded-lg text-[11px] font-mono font-semibold text-white/70 hover:text-white bg-white/[0.05] hover:bg-white/[0.1] transition"
-            >
-              {sampleFormat.toUpperCase()}
-            </button>
-          </div>
+          {sampleSwitcher('hidden md:flex items-center gap-1 bg-[#1C1F26] p-1 rounded-xl border border-white/[0.06]')}
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 md:gap-2 shrink-0">
           <button
             onClick={handleUndo}
             disabled={history.length === 0}
             title="撤销"
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-white/60 hover:text-white hover:bg-white/[0.07] disabled:opacity-25 disabled:cursor-not-allowed transition"
+            aria-label="撤销"
+            className="w-9 h-9 md:w-8 md:h-8 rounded-lg flex items-center justify-center text-white/60 hover:text-white hover:bg-white/[0.07] disabled:opacity-25 disabled:cursor-not-allowed transition"
           >
             <Undo2 className="w-4 h-4" />
           </button>
@@ -511,26 +549,32 @@ export function App() {
             onClick={handleRedo}
             disabled={future.length === 0}
             title="恢复"
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-white/60 hover:text-white hover:bg-white/[0.07] disabled:opacity-25 disabled:cursor-not-allowed transition"
+            aria-label="恢复"
+            className="w-9 h-9 md:w-8 md:h-8 rounded-lg flex items-center justify-center text-white/60 hover:text-white hover:bg-white/[0.07] disabled:opacity-25 disabled:cursor-not-allowed transition"
           >
             <Redo2 className="w-4 h-4" />
           </button>
           <button
             onClick={() => fileInputRef.current?.click()}
-            className="px-3.5 py-1.5 rounded-xl bg-[#2A2F3A] hover:bg-[#343B48] border border-white/[0.08] text-[13px] font-medium text-white/90 transition flex items-center gap-1.5"
+            className="px-3 py-2 md:px-3.5 md:py-1.5 rounded-xl bg-[#2A2F3A] hover:bg-[#343B48] border border-white/[0.08] text-[13px] font-medium text-white/90 transition flex items-center gap-1.5"
           >
             <ImagePlus className="w-3.5 h-3.5 text-white/75" />
-            导入图片
+            导入<span className="hidden sm:inline">图片</span>
           </button>
           <button
             onClick={() => setExportOpen(true)}
-            className="px-4 py-1.5 rounded-xl bg-[#ECEFF4] hover:bg-white text-[#12151B] text-[13px] font-semibold transition flex items-center gap-1.5"
+            className="px-3 py-2 md:px-4 md:py-1.5 rounded-xl bg-[#ECEFF4] hover:bg-white text-[#12151B] text-[13px] font-semibold transition flex items-center gap-1.5"
           >
             <Download className="w-3.5 h-3.5" />
-            导出设计
+            导出<span className="hidden sm:inline">设计</span>
           </button>
         </div>
       </header>
+
+      {/* Built-in samples on phones */}
+      <div className="md:hidden shrink-0 px-3 pb-2 bg-[#14161B] border-b border-white/[0.07] flex min-w-0">
+        {sampleSwitcher('flex items-center gap-1 bg-[#1C1F26] p-1 rounded-xl border border-white/[0.06] max-w-full overflow-x-auto')}
+      </div>
 
       {loadError && (
         <div className="shrink-0 px-4 py-2 bg-red-500/15 border-b border-red-400/25 text-[12.5px] text-red-200 flex items-center justify-between gap-3">
@@ -541,8 +585,8 @@ export function App() {
         </div>
       )}
 
-      <div className="flex-1 min-h-0 flex overflow-hidden">
-        <main className="flex-1 min-w-0 flex flex-col bg-[#1B1E25]">
+      <div className="flex-1 min-h-0 flex md:flex-row overflow-hidden">
+        <main className={`${mobilePane === 'detect' ? 'hidden' : 'flex'} md:flex flex-1 min-w-0 flex-col bg-[#1B1E25]`}>
           <CanvasStage
             sourceImage={sourceImage}
             activeCvd={activeCvd}
@@ -567,14 +611,15 @@ export function App() {
           />
 
           {/* Bottom simulation controls */}
-          <section className="shrink-0 px-5 pt-2.5 pb-4 bg-[#171A20] border-t border-white/[0.06]">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-[12px] text-white/55 font-medium">预览视角 · 模拟不同色觉看到的画面</span>
-              <span className="text-[11.5px] text-white/40 truncate ml-4">
+          <section className="shrink-0 px-3 pt-2 pb-2.5 md:px-5 md:pt-2.5 md:pb-4 bg-[#171A20] border-t border-white/[0.06]">
+            <div className="flex items-center justify-between mb-1.5 md:mb-2">
+              <span className="hidden md:inline text-[12px] text-white/55 font-medium">预览视角 · 模拟不同色觉看到的画面</span>
+              <span className="md:hidden text-[11px] text-white/50 truncate">预览视角 · 只切换预览，不生成多个版本</span>
+              <span className="hidden md:inline text-[11.5px] text-white/40 truncate ml-4">
                 只切换预览，不会生成多个版本 · {docName}
               </span>
             </div>
-            <div className="grid grid-cols-4 gap-2.5 mb-3">
+            <div className="grid grid-cols-4 gap-1.5 md:gap-2.5 mb-2 md:mb-3">
               {CVD_MODES.map((mode) => {
                 const active = activeCvd === mode
                 const riskCount =
@@ -583,11 +628,12 @@ export function App() {
                   <button
                     key={mode}
                     onClick={() => setActiveCvd(mode)}
-                    className={`relative py-2.5 px-3 rounded-xl text-[13px] font-medium transition flex items-center justify-center gap-2 border ${
+                    className={`relative py-2 px-1 md:py-2.5 md:px-3 rounded-lg md:rounded-xl text-[12px] md:text-[13px] font-medium transition flex items-center justify-center gap-1 md:gap-2 border whitespace-nowrap ${
                       active ? 'bg-[#444C5C] text-white border-white/20' : 'bg-[#1E2129] hover:bg-[#252933] text-white/70 border-white/[0.05]'
                     }`}
                   >
-                    <span>{CVD_METADATA[mode].label}</span>
+                    <span className="md:hidden">{CVD_METADATA[mode].shortLabel}</span>
+                    <span className="hidden md:inline">{CVD_METADATA[mode].label}</span>
                     {riskCount > 0 && (
                       <span
                         className={`text-[10px] min-w-[18px] px-1.5 rounded-full leading-[18px] text-center ${
@@ -602,21 +648,17 @@ export function App() {
                 )
               })}
             </div>
-            <div className="space-y-1.5">
+            <div className="hidden md:block space-y-1.5">
               <div className="flex items-center justify-between text-[12px]">
                 <span className="text-white/55">模拟程度</span>
                 <span className="font-mono text-white/80">{Math.round(severity * 100)}%</span>
               </div>
-              <input
-                type="range"
-                min={0}
-                max={100}
-                step={1}
-                value={Math.round(severity * 100)}
-                onChange={(e) => setSeverity(Number(e.target.value) / 100)}
-                aria-label="色觉模拟程度"
-                className="apple-slider"
-              />
+              {severityInput('')}
+            </div>
+            <div className="flex md:hidden items-center gap-3 text-[12px]">
+              <span className="text-white/55 shrink-0">模拟程度</span>
+              {severityInput('flex-1 min-w-0')}
+              <span className="font-mono text-white/80 shrink-0">{Math.round(severity * 100)}%</span>
             </div>
           </section>
         </main>
@@ -632,7 +674,8 @@ export function App() {
           appliedSchemeName={schemeName}
           isCustomized={isCustomized}
           highlightHexes={highlightHexes}
-          onHighlight={setHighlightHexes}
+          onHighlight={handleHighlight}
+          phoneHidden={mobilePane === 'preview'}
           onRedetect={() => setDetectTick((v) => v + 1)}
           detectFeedback={detectFeedback}
           schemes={schemes}
@@ -652,6 +695,37 @@ export function App() {
           validationReport={validationReport}
         />
       </div>
+
+      {/* Phones: one pane at a time, switched from a tab bar within reach of the thumb */}
+      <nav className="md:hidden shrink-0 flex border-t border-white/[0.08] bg-[#121419] pb-[env(safe-area-inset-bottom)]">
+        {(
+          [
+            { id: 'preview', label: '图片预览', Icon: Eye },
+            { id: 'detect', label: '检测与方案', Icon: ListChecks },
+          ] as const
+        ).map(({ id, label, Icon }) => {
+          const active = mobilePane === id
+          return (
+            <button
+              key={id}
+              onClick={() => setMobilePane(id)}
+              aria-current={active ? 'page' : undefined}
+              className={`relative flex-1 flex items-center justify-center gap-2 h-14 text-[13px] font-medium transition ${
+                active ? 'text-white' : 'text-white/50'
+              }`}
+            >
+              {active && <span className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-white" />}
+              <Icon className="w-[18px] h-[18px]" />
+              {label}
+              {id === 'detect' && !isApplied && conflicts.length > 0 && (
+                <span className="min-w-[18px] px-1.5 rounded-full leading-[18px] text-center text-[10px] bg-amber-500/25 text-amber-200">
+                  {conflicts.length}
+                </span>
+              )}
+            </button>
+          )
+        })}
+      </nav>
 
       {isDraggingFile && (
         <div className="fixed inset-0 z-50 bg-[#12151B]/85 backdrop-blur-sm flex items-center justify-center pointer-events-none">

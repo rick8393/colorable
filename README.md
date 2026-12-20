@@ -8,7 +8,7 @@ ColorAble 在浏览器里模拟红色觉、绿色觉、蓝黄色觉障碍者看�
 
 ## 在线使用
 
-打开 **[rick8393.github.io/colorable](https://rick8393.github.io/colorable/)** 即可使用，无需安装。
+打开 **[rick8393.github.io/colorable](https://rick8393.github.io/colorable/)** 即可使用，无需安装。电脑和手机浏览器都支持，手机上在“图片预览”和“检测与方案”两个标签之间切换。
 
 ## 使用方法
 

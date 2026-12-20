@@ -48,6 +48,8 @@ interface InspectorPanelProps {
   activeTool: string
   severity: number
   validationReport: OptimizationValidationReport | null
+  /** Phone layout: the panel takes turns with the picture behind a tab bar */
+  phoneHidden?: boolean
 }
 
 const ALL_MODES: CVDType[] = ['normal', 'protan', 'deutan', 'tritan']
@@ -99,6 +101,7 @@ export function InspectorPanel({
   onActivateEyedropper,
   activeTool,
   severity,
+  phoneHidden = false,
   validationReport,
 }: InspectorPanelProps) {
   const [tab, setTab] = useState<'detect' | 'verify'>('detect')
@@ -278,7 +281,7 @@ export function InspectorPanel({
           </div>
           )
         ) : (
-          <div className="space-y-2 max-h-[230px] overflow-y-auto pr-0.5">
+          <div className="space-y-2 md:max-h-[230px] md:overflow-y-auto pr-0.5">
             {conflicts.map((pair) => {
               const selectedPair =
                 highlightHexes.length === 2 &&
@@ -447,11 +450,11 @@ export function InspectorPanel({
                 <button
                   onClick={() => toggleHighlight(m.fromHex)}
                   title="高亮图中使用该颜色的区域"
-                  className={`w-5 h-5 rounded-md border shrink-0 ${highlighted ? 'border-white/80 ring-1 ring-white/60' : 'border-white/20 hover:border-white/60'}`}
+                  className={`w-6 h-6 md:w-5 md:h-5 rounded-md border shrink-0 ${highlighted ? 'border-white/80 ring-1 ring-white/60' : 'border-white/20 hover:border-white/60'}`}
                   style={{ backgroundColor: m.fromHex }}
                 />
                 <label
-                  className="relative w-5 h-5 rounded-md border border-white/25 shrink-0 cursor-pointer overflow-hidden"
+                  className="relative w-6 h-6 md:w-5 md:h-5 rounded-md border border-white/25 shrink-0 cursor-pointer overflow-hidden"
                   title="自定义该颜色的替换色"
                 >
                   <input
@@ -481,7 +484,7 @@ export function InspectorPanel({
                   onClick={() => onToggleLock(m.fromHex)}
                   disabled={isNeutral}
                   title={isNeutral ? '中性色（背景/文字）不参与自动优化' : isLocked ? '解锁颜色' : '锁定该颜色，不参与优化'}
-                  className={`p-1 rounded-md transition disabled:cursor-default ${
+                  className={`p-1.5 md:p-1 rounded-md transition disabled:cursor-default ${
                     isLocked ? 'text-amber-300 bg-amber-400/15' : 'text-white/40 hover:text-white/80 hover:bg-white/[0.07]'
                   }`}
                 >
@@ -557,8 +560,10 @@ export function InspectorPanel({
   )
 
   return (
-    <aside className="w-[348px] xl:w-[372px] shrink-0 bg-[#14161B] border-l border-white/[0.07] flex flex-col h-full min-h-0">
-      <div className="px-5 pt-4 pb-3 border-b border-white/[0.06] flex items-center justify-between gap-2 shrink-0">
+    <aside
+      className={`${phoneHidden ? 'hidden md:flex' : 'flex'} w-full md:w-[348px] xl:w-[372px] flex-1 md:flex-none md:shrink-0 min-h-0 bg-[#14161B] md:border-l border-white/[0.07] flex-col md:h-full`}
+    >
+      <div className="px-3 pt-2.5 pb-2 md:px-5 md:pt-4 md:pb-3 border-b border-white/[0.06] flex items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-2 min-w-0">
           <h2 className="text-[16px] font-semibold text-white tracking-tight shrink-0">配色检测</h2>
           {isApplied && (
@@ -586,8 +591,8 @@ export function InspectorPanel({
         )}
       </div>
 
-      <div className="flex-1 min-h-0 overflow-y-auto px-5 py-4 space-y-5">
-        <div className="space-y-1.5">
+      <div className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-4 px-3 py-3 md:block md:px-5 md:py-4 md:space-y-5">
+        <div className="space-y-1.5 order-last md:order-none">
           <button
             onClick={onRedetect}
             className="w-full py-2.5 rounded-xl bg-[#343A46] hover:bg-[#3E4554] active:scale-[0.99] text-[13.5px] font-semibold text-white/95 transition"
@@ -602,7 +607,7 @@ export function InspectorPanel({
         {showVerify ? renderVerify() : renderDetect()}
       </div>
 
-      <div className="p-4 border-t border-white/[0.06] bg-[#121419] space-y-2 shrink-0">
+      <div className="p-3 md:p-4 border-t border-white/[0.06] bg-[#121419] space-y-2 shrink-0">
         {isApplied ? (
           <>
             <button

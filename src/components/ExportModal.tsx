@@ -127,7 +127,7 @@ export function ExportModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4" onClick={onClose}>
-      <div className="w-full max-w-lg rounded-2xl border border-white/10 bg-[#1B1E25] shadow-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
+      <div className="w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-2xl border border-white/10 bg-[#1B1E25] shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08]">
           <div>
             <h2 className="text-[15px] font-semibold text-white">导出设计</h2>

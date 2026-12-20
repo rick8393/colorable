@@ -200,8 +200,8 @@ function Pane({
 
   return (
     <div className="flex flex-col flex-1 min-h-0 min-w-0">
-      <div className="flex items-center justify-between mb-2 px-0.5 shrink-0">
-        <span className="text-[13px] font-medium text-white/70 tracking-tight truncate">{title}</span>
+      <div className="flex items-center justify-between mb-1.5 md:mb-2 px-0.5 shrink-0">
+        <span className="text-[12px] md:text-[13px] font-medium text-white/70 tracking-tight truncate">{title}</span>
         {badge && (
           <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full border shrink-0 ${toneClass}`}>
             {badge}
@@ -377,7 +377,8 @@ export function CanvasStage({
     <button
       onClick={() => onChangeTool(id)}
       title={title}
-      className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12px] font-medium transition ${
+      aria-label={label}
+      className={`flex items-center gap-1.5 px-1.5 md:px-2.5 py-2 md:py-1.5 rounded-lg text-[12px] font-medium transition whitespace-nowrap ${
         tool === id
           ? accent
             ? 'bg-sky-500/25 text-sky-300'
@@ -386,19 +387,19 @@ export function CanvasStage({
       }`}
     >
       {icon}
-      {label}
+      <span className="hidden md:inline">{label}</span>
     </button>
   )
 
   return (
-    <div className="flex-1 flex flex-col min-w-0 min-h-0 px-5 pt-3 pb-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-3 shrink-0">
+    <div className="flex-1 flex flex-col min-w-0 min-h-0 px-3 pt-2 pb-2 md:px-5 md:pt-3 md:pb-3">
+      <div className="flex items-center justify-between gap-1.5 md:gap-2 mb-2 md:mb-3 shrink-0 overflow-x-auto md:flex-wrap md:overflow-visible">
         <div className="inline-flex items-center p-0.5 rounded-xl bg-[#121419] border border-white/[0.07]">
           {VIEW_MODES.map((item) => (
             <button
               key={item.id}
               onClick={() => onChangeViewMode(item.id)}
-              className={`px-3 py-1.5 rounded-lg text-[12px] font-medium transition ${
+              className={`px-2 md:px-3 py-2 md:py-1.5 rounded-lg text-[12px] font-medium transition whitespace-nowrap ${
                 viewMode === item.id ? 'bg-white/[0.12] text-white' : 'text-white/55 hover:text-white/90'
               }`}
             >
@@ -423,7 +424,7 @@ export function CanvasStage({
           {hasMask && (
             <button
               onClick={() => onUpdateRegionMask(null)}
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-[11.5px] font-medium text-amber-300 transition"
+              className="flex items-center gap-1 px-2 md:px-2.5 py-2 md:py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-[11.5px] font-medium text-amber-300 transition whitespace-nowrap"
             >
               <Trash2 className="w-3.5 h-3.5" />
               清除限定区
@@ -433,7 +434,7 @@ export function CanvasStage({
       </div>
 
       {viewMode === 'simulation' && (
-        <div className="flex-1 min-h-0 flex gap-4">
+        <div className="flex-1 min-h-0 flex gap-2 md:gap-4">
           <Pane
             title="原始设计"
             badge={hasMask ? `限定替换区 · ${regionMask!.rects.length} 处` : undefined}
@@ -478,11 +479,14 @@ export function CanvasStage({
           severity={severity}
           leftLabel={isApplied ? '优化前' : '原始设计'}
           rightLabel={isApplied ? '优化后' : `${cvdLabel}模拟`}
+          lut={lut}
+          selected={selected}
+          highlightOn={highlightOn}
         />
       )}
 
       {viewMode === 'matrix' && (
-        <div className="flex-1 min-h-0 grid grid-cols-2 grid-rows-2 gap-3">
+        <div className="flex-1 min-h-0 grid grid-cols-2 grid-rows-2 gap-1.5 md:gap-3">
           {CVD_ORDER.map((mode) => (
             <Pane
               key={mode}
@@ -500,7 +504,7 @@ export function CanvasStage({
       )}
 
       {viewMode === 'compare' && (
-        <div className="flex-1 min-h-0 flex gap-4">
+        <div className="flex-1 min-h-0 flex gap-2 md:gap-4">
           <Pane
             title={`优化前 · ${cvdLabel}`}
             badge="Before"
@@ -526,12 +530,12 @@ export function CanvasStage({
       )}
 
       {tool === 'region-rect' && allowRegion && (
-        <div className="mt-2 shrink-0 text-[11.5px] text-sky-300/90 bg-sky-500/10 border border-sky-400/20 rounded-xl px-3 py-1.5">
+        <div className="mt-1.5 md:mt-2 shrink-0 text-[11px] md:text-[11.5px] leading-snug text-sky-300/90 bg-sky-500/10 border border-sky-400/20 rounded-xl px-2.5 py-1.5">
           在左侧「原始设计」上拖动框选，可叠加多个区域；颜色替换只在框选区域内生效，避免影响复杂位图中其他同色元素。
         </div>
       )}
       {tool === 'eyedropper' && (
-        <div className="mt-2 shrink-0 text-[11.5px] text-white/55 bg-white/[0.04] border border-white/[0.08] rounded-xl px-3 py-1.5">
+        <div className="mt-1.5 md:mt-2 shrink-0 text-[11px] md:text-[11.5px] leading-snug text-white/55 bg-white/[0.04] border border-white/[0.08] rounded-xl px-2.5 py-1.5">
           在左侧「原始设计」上依次点选 A、B 两个位置，右侧面板会实测它们在各色觉下的色差。
         </div>
       )}
@@ -549,17 +553,19 @@ function SplitCurtain(props: {
   severity: number
   leftLabel: string
   rightLabel: string
+  /** Colour index and highlighted palette entries, so a selected conflict stands out here too */
+  lut: Uint8Array
+  selected: Uint8Array
+  highlightOn: boolean
 }) {
   const { before, after } = props
   const { outerRef, frameWidth, frameHeight } = useFitFrame(before)
   const [splitPct, setSplitPct] = useState(50)
-  const emptyLut = useMemo(() => new Uint8Array(0), [])
-  const emptySel = useMemo(() => new Uint8Array(0), [])
 
   return (
     <div className="flex flex-col flex-1 min-h-0 min-w-0">
-      <div className="flex items-center justify-between mb-2 px-0.5 shrink-0">
-        <span className="text-[13px] font-medium text-white/70">{props.title}</span>
+      <div className="flex items-center justify-between mb-1.5 md:mb-2 px-0.5 shrink-0">
+        <span className="text-[12px] md:text-[13px] font-medium text-white/70 truncate">{props.title}</span>
         <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-white/[0.07] text-white/75 border border-white/10">
           {props.badge}
         </span>
@@ -570,9 +576,9 @@ function SplitCurtain(props: {
             className="absolute left-1/2 top-1/2 overflow-hidden rounded-md shadow-[0_12px_36px_rgba(0,0,0,0.5)] checkerboard-bg select-none"
             style={{ width: frameWidth, height: frameHeight, transform: 'translate(-50%, -50%)' }}
           >
-            <SimCanvas image={before} cvd={props.beforeCvd} severity={props.severity} lut={emptyLut} selected={emptySel} highlightOn={false} />
+            <SimCanvas image={before} cvd={props.beforeCvd} severity={props.severity} lut={props.lut} selected={props.selected} highlightOn={props.highlightOn} />
             <div className="absolute inset-0" style={{ clipPath: `inset(0 0 0 ${splitPct}%)` }}>
-              <SimCanvas image={after} cvd={props.afterCvd} severity={props.severity} lut={emptyLut} selected={emptySel} highlightOn={false} />
+              <SimCanvas image={after} cvd={props.afterCvd} severity={props.severity} lut={props.lut} selected={props.selected} highlightOn={props.highlightOn} />
             </div>
             <div className="absolute inset-y-0 w-0.5 bg-white shadow-[0_0_8px_rgba(0,0,0,0.6)]" style={{ left: `${splitPct}%` }}>
               <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-white text-[#14171F] shadow-lg flex items-center justify-center text-[11px] font-bold">
@@ -581,6 +587,11 @@ function SplitCurtain(props: {
             </div>
             <span className="absolute left-2 top-2 px-1.5 py-0.5 rounded bg-black/55 text-[11px] font-medium text-white/90">{props.leftLabel}</span>
             <span className="absolute right-2 top-2 px-1.5 py-0.5 rounded bg-black/55 text-[11px] font-medium text-white/90">{props.rightLabel}</span>
+            {props.highlightOn && (
+              <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-md bg-[#14171F]/90 border border-amber-400/35 text-[11px] font-medium text-amber-300 whitespace-nowrap">
+                高亮定位中
+              </div>
+            )}
             <input
               type="range"
               min={4}

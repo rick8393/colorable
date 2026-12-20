@@ -9,6 +9,18 @@
   box-sizing: border-box;
 }
 
+/* Phones: no grey flash under a finger and no delay on the second tap */
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* The app disables text selection; sliders must still take touches on iOS */
+input[type="range"] {
+  -webkit-user-select: auto;
+  user-select: auto;
+}
+
 html,
 body,
 #root {
